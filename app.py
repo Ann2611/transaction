@@ -19,6 +19,10 @@ import plotly.express as px
 import matplotlib.pyplot as plt
 import json
 
+# Blockchain node URL — set BLOCKCHAIN_NODE_URL env var to point at a specific node.
+# The demo_multinode.py script sets this per-instance so each Streamlit app
+# talks to a different node (e.g. http://localhost:5000, 5001, 5002).
+BLOCKCHAIN_NODE_URL = os.environ.get("BLOCKCHAIN_NODE_URL", "http://localhost:5000")
 
 # File-based persistent storage for cases
 CASES_FILE = "cases_data.json"
@@ -324,7 +328,7 @@ else:  # Default to home page
         time = st.text_input("Enter the transaction time (HH:MM:SS)")
 
         # Create tabs that are always visible
-        tab1, tab2 = st.tabs(["Compliance Validation", "Report"])
+        tab1, tab2, tab3 = st.tabs(["Compliance Validation", "Report", "Blockchain Ledger 🔗"])
         
         # Initialize state for the tabs
         if "validation_result" not in st.session_state:
@@ -341,6 +345,132 @@ else:  # Default to home page
         with tab2:
             st.subheader("Transaction Analysis Report")
             display_report()
+            
+        with tab3:
+            st.subheader("🛡️ Web3 Anomaly Audit Ledger")
+            try:
+                import requests
+                
+                # Check integrity first
+                v_res = requests.get(f'{BLOCKCHAIN_NODE_URL}/verify', timeout=3)
+                if v_res.status_code == 200:
+                    v_data = v_res.json()
+                    if v_data.get('valid'):
+                        st.success("✅ SYSTEM SECURE: Ledger Integrity Verified")
+                    else:
+                        st.error("🚨 CRITICAL ALERT: Blockchain Tampered!")
+                
+                # Load Blockchain
+                b_res = requests.get(f'{BLOCKCHAIN_NODE_URL}/chain', timeout=3)
+                if b_res.status_code == 200:
+                    chain_data = b_res.json().get('chain', [])
+                    
+                    if not chain_data:
+                        st.info("Blockchain is empty.")
+                    else:
+                        # Display blocks in reverse order
+                        for block in reversed(chain_data):
+                            with st.container(border=True):
+                                st.markdown(f"### Block #{block['index']}")
+                                
+                                # Render cases
+                                cases = block.get('cases', [])
+                                if not cases:
+                                    st.write("*(Genesis Block - No Cases)*")
+                                
+                                for c in cases:
+                                    st.markdown(f"#### ID: `{c.get('case_id', 'Unknown')}`")
+                                    col1, col2 = st.columns(2)
+                                    with col1:
+                                        # Map priority to proper colors
+                                        priority = c.get('priority', 'Low')
+                                        if priority in ['Critical', 'High']:
+                                            st.error(f"🚨 **Priority:** {priority}")
+                                        elif priority == 'Medium':
+                                            st.warning(f"⚠️ **Priority:** {priority}")
+                                        else:
+                                            st.success(f"✅ **Priority:** {priority}")
+                                    with col2:
+                                        st.metric("Anomaly Risk Score", f"{c.get('risk_score', 'N/A')}")
+                                        
+                                    with st.expander("🧾 Transaction Details (Original Metadata)"):
+                                        tx_data = c.get('transaction_details', {})
+                                        if tx_data:
+                                            # ── Sender / Receiver ──────────────────────────
+                                            st.markdown("##### 🏦 Bank & Account Information")
+                                            s_col1, s_col2 = st.columns(2)
+                                            with s_col1:
+                                                st.metric("Sender Bank Code",   tx_data.get("from_bank", "—"))
+                                                st.metric("Sender Account",     tx_data.get("account",   "—"))
+                                            with s_col2:
+                                                st.metric("Receiver Bank Code", tx_data.get("to_bank",      "—"))
+                                                st.metric("Receiver Account",   tx_data.get("account_dest", "—"))
+
+                                            st.divider()
+
+                                            # ── Amount / Currency ───────────────────────────
+                                            st.markdown("##### 💰 Amount & Currency")
+                                            a_col1, a_col2 = st.columns(2)
+                                            with a_col1:
+                                                raw_recv = tx_data.get("amount_received", 0)
+                                                try:
+                                                    recv_fmt = f"{float(raw_recv):,.2f}"
+                                                except (ValueError, TypeError):
+                                                    recv_fmt = str(raw_recv)
+                                                st.metric(
+                                                    "Amount Received",
+                                                    f"{recv_fmt}",
+                                                    delta=tx_data.get("receiving_currency", ""),
+                                                    delta_color="off"
+                                                )
+                                            with a_col2:
+                                                raw_paid = tx_data.get("amount_paid", 0)
+                                                try:
+                                                    paid_fmt = f"{float(raw_paid):,.2f}"
+                                                except (ValueError, TypeError):
+                                                    paid_fmt = str(raw_paid)
+                                                st.metric(
+                                                    "Amount Paid",
+                                                    f"{paid_fmt}",
+                                                    delta=tx_data.get("payment_currency", ""),
+                                                    delta_color="off"
+                                                )
+
+                                            st.divider()
+
+                                            # ── Payment & Date ──────────────────────────────
+                                            st.markdown("##### 📋 Payment & Timing")
+                                            p_col1, p_col2, p_col3 = st.columns(3)
+                                            with p_col1:
+                                                st.metric("Payment Format", tx_data.get("payment_format", "—"))
+                                            with p_col2:
+                                                st.metric("Transaction Date", tx_data.get("date", "—"))
+                                            with p_col3:
+                                                day_val  = tx_data.get("day", "")
+                                                time_val = tx_data.get("time", "")
+                                                st.metric("Day / Time", f"{day_val}  {time_val}".strip())
+                                        else:
+                                            st.write("*No metadata available.*")
+
+                                    st.markdown("**🔍 Agent Explanation & Forensic Report:**")
+                                    report_text = str(c.get('report', 'No report generated.'))
+                                    st.markdown(
+                                        f"""<div style="
+                                            background: linear-gradient(135deg,#1a2a4a,#0d1b35);
+                                            border-left: 4px solid #4a9eff;
+                                            border-radius: 8px;
+                                            padding: 16px 20px;
+                                            color: #d0e8ff;
+                                            font-size: 0.92rem;
+                                            line-height: 1.7;
+                                            margin-bottom: 8px;
+                                        ">{report_text}</div>""",
+                                        unsafe_allow_html=True
+                                    )
+                                    st.divider()
+                                
+            except Exception as e:
+                st.warning(f"Could not connect to Blockchain node: {e}")
         
         # Check Compliance button
         if st.button("Check Compliance"):
@@ -402,7 +532,7 @@ else:  # Default to home page
                         agents=[Predictor, Analyst, ComplianceAnalyst, CaseManager],
                         tasks=[compliance_validation, prediction, reporting_task, case_creation],
                         process=Process.sequential,
-                        verbose=True,
+                        verbose=False,
                         max_rpm=10,
                         memory=False
                     )
@@ -476,6 +606,39 @@ else:  # Default to home page
                             save_cases(current_cases)
                             
                             st.success(f"Case {new_case.get('case_id')} created and saved to database")
+                            
+                            # ---- BLOCKCHAIN INTEGRATION ----
+                            try:
+                                import requests
+                                
+                                # Extract report and SHAP values safely
+                                report_content = reporting_task.output.raw if hasattr(reporting_task, 'output') else "No report generated"
+                                shap_data = str(prediction_output.raw) if hasattr(prediction_output, 'raw') else "No SHAP values"
+                                
+                                bc_payload = {
+                                    'case_id': new_case.get('case_id', 'Unknown'),
+                                    'transaction_details': transaction_data,
+                                    'shap_values': shap_data,
+                                    'report': report_content,
+                                    'risk_score': new_case.get('risk_score', 0),
+                                    'priority': new_case.get('priority', 'Medium')
+                                }
+                                
+                                # Send to local node case pool
+                                response = requests.post(f'{BLOCKCHAIN_NODE_URL}/cases/new', json=bc_payload, timeout=5)
+                                if response.status_code == 201:
+                                    st.success("Case successfully logged to the Blockchain pending pool.")
+                                    
+                                    # Formally "mine" the block to save it immutably
+                                    mine_response = requests.get(f'{BLOCKCHAIN_NODE_URL}/mine', timeout=30)
+                                    if mine_response.status_code == 200:
+                                        mined_info = mine_response.json()
+                                        st.success(f"Block {mined_info['index']} successfully mined onto the Blockchain!")
+                                else:
+                                    st.warning("Case created but failed to log to the Blockchain pool.")
+                            except Exception as e:
+                                st.warning(f"Could not connect to Blockchain node (ensure src/node.py is running on port 5000): {e}")
+                            # --------------------------------
                             
                             # Force refresh of dashboard - but only after showing success message
                             st.rerun()

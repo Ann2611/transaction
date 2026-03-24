@@ -9,8 +9,7 @@ load_dotenv()
 # Initialize Gemini LLM
 gemini_llm = LLM(
     model="gemini/gemini-2.0-flash",
-    api_key= os.getenv("GEMINI_API_KEY"), # Your key directly here
-    base_url="https://generativelanguage.googleapis.com/v1beta"
+    api_key=os.getenv("GEMINI_API_KEY")
 )
 
 Predictor = Agent(
@@ -19,7 +18,7 @@ Predictor = Agent(
     backstory="You are a data scientist with a strong background in machine learning and predictive modeling. You have experience working with large datasets and building models that can accurately predict outcomes based on historical data. Your goal is to identify suspicious transactions using the predictor tool.",
     llm=gemini_llm,
     tools=[predictor_tool],
-    verbose=True,
+    verbose=False,
     max_iter=3,
     allow_delegation=False
 )
@@ -30,7 +29,7 @@ Analyst = Agent(
     backstory="You are a data analyst experienced in generating reports that provide valuable insights. Your goal is to analyze transaction results and use the report tool to create detailed documentation for the AML team.",
     llm=gemini_llm,
     tools=[report_tool],
-    verbose=True,
+    verbose=False,
     allow_delegation=False
 )
 
@@ -40,7 +39,7 @@ CaseManager = Agent(
     backstory="You are an experienced AML compliance officer. You excel at organizing complex investigations and using the case manager tool to prioritize high-risk cases based on model confidence.",
     llm=gemini_llm,
     tools=[case_manager_tool],
-    verbose=True,
+    verbose=False,
     allow_delegation=False
 )
 
@@ -51,6 +50,6 @@ ComplianceAnalyst = Agent(
     llm=gemini_llm,
     tools=[compliance_analyst_tool],
     max_iter=3,
-    verbose=True,
+    verbose=False,
     allow_delegation=False
 )

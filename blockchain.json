@@ -1,0 +1,451 @@
+[
+    {
+        "index": 1,
+        "timestamp": 1774355577.031135,
+        "cases": [],
+        "proof": 100,
+        "previous_hash": "1"
+    },
+    {
+        "index": 2,
+        "timestamp": 1774363969.6681113,
+        "cases": [
+            {
+                "case_id": "C007",
+                "transaction_details": {
+                    "from_bank": 99,
+                    "account": "99998888",
+                    "to_bank": 77,
+                    "account_dest": "77770000",
+                    "amount_received": 1200000.0,
+                    "receiving_currency": "US Dollar",
+                    "amount_paid": 1200000.0,
+                    "payment_currency": "US Dollar",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "No SHAP values",
+                "report": "A detailed forensic AML report could not be generated due to technical difficulties. However, the transaction details are as follows: Sender bank code: 99, Sender account number: 99998888, Receiver bank code: 77, Receiver account number: 77770000, Amount received: 1200000.0, Receiving currency: US Dollar, Amount paid: 1200000.0, Payment currency: US Dollar, Payment format: Cash, Transaction date: 2022-09-03, Day of the week: Saturday, Transaction time: 23:59:00. This transaction is considered suspicious due to the large cash amount and late transaction time on a Saturday night.",
+                "risk_score": 0,
+                "priority": "Medium"
+            }
+        ],
+        "proof": 95897,
+        "previous_hash": "c4cbc8569892c5f44adaf4e91b59a670e68eb96b4db74775b42ea08d83b01823"
+    },
+    {
+        "index": 3,
+        "timestamp": 1774364091.684451,
+        "cases": [
+            {
+                "case_id": "C008",
+                "transaction_details": {
+                    "from_bank": 99,
+                    "account": "99998888",
+                    "to_bank": 77,
+                    "account_dest": "77770000",
+                    "amount_received": 1200000.0,
+                    "receiving_currency": "US Dollar",
+                    "amount_paid": 1200000.0,
+                    "payment_currency": "US Dollar",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "No SHAP values",
+                "report": "I am unable to generate the detailed forensic AML report as requested because the 'seaborn' library is required and unavailable. The report tool is dependent on this library for visualizations and SHAP analysis.",
+                "risk_score": 0,
+                "priority": "Medium"
+            }
+        ],
+        "proof": 93014,
+        "previous_hash": "2f0357e0624c5c0371ad6d7378bb00f4063669ce8d2c05980335aaa3f74dd822"
+    },
+    {
+        "index": 4,
+        "timestamp": 1774364225.5972733,
+        "cases": [
+            {
+                "case_id": "C009",
+                "transaction_details": {
+                    "from_bank": 99,
+                    "account": "99998888",
+                    "to_bank": 77,
+                    "account_dest": "77770000",
+                    "amount_received": 1200000.0,
+                    "receiving_currency": "US Dollar",
+                    "amount_paid": 1200000.0,
+                    "payment_currency": "US Dollar",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "No SHAP values",
+                "report": "Error creating report: No module named 'seaborn'",
+                "risk_score": 0,
+                "priority": "Low"
+            }
+        ],
+        "proof": 46582,
+        "previous_hash": "146443935d6090deb68a7569192a187efe19ccfb86bd1447208f9ebb68cd4321"
+    },
+    {
+        "index": 5,
+        "timestamp": 1774364770.8882403,
+        "cases": [
+            {
+                "case_id": "C010",
+                "transaction_details": {
+                    "from_bank": 99,
+                    "account": "99998888",
+                    "to_bank": 77,
+                    "account_dest": "77770000",
+                    "amount_received": 1200000.0,
+                    "receiving_currency": "US Dollar",
+                    "amount_paid": 1200000.0,
+                    "payment_currency": "US Dollar",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "No SHAP values",
+                "report": "Detailed AML report generated and saved to /reports/transaction_99998888_77770000_2022-09-03.md, documenting SHAP and pattern analysis.",
+                "risk_score": 0,
+                "priority": "Low"
+            }
+        ],
+        "proof": 2687,
+        "previous_hash": "00f08edf02743bce2ef39b27a502ce440c43708dbdc120f01c9dfd00a0d2a1a8"
+    },
+    {
+        "index": 6,
+        "timestamp": 1774366296.8694935,
+        "cases": [
+            {
+                "case_id": "C011",
+                "transaction_details": {
+                    "from_bank": 77,
+                    "account": "12334443212",
+                    "to_bank": 12,
+                    "account_dest": "22321224333",
+                    "amount_received": 1200.0,
+                    "receiving_currency": "US Dollar",
+                    "amount_paid": 1200.0,
+                    "payment_currency": "US Dollar",
+                    "payment_format": "Cheque",
+                    "date": "2021-12-12",
+                    "day": "Monday",
+                    "time": "12:00:12"
+                },
+                "shap_values": "No SHAP values",
+                "report": "Error: The Report Tool is missing the 'shap' module, preventing the generation of a detailed AML report. I am unable to fulfill the request.",
+                "risk_score": 0,
+                "priority": "Low"
+            }
+        ],
+        "proof": 192699,
+        "previous_hash": "f4cd1a360165f11ae6468c68f5821030c63904b9e9895c3e067c0133ed0801fb"
+    },
+    {
+        "index": 7,
+        "timestamp": 1774377088.1583128,
+        "cases": [
+            {
+                "case_id": "DEMO-001",
+                "transaction_details": {
+                    "sender_bank": 99,
+                    "sender_account": 99998888,
+                    "receiver_bank": 77,
+                    "receiver_account": 77770000,
+                    "amount": 1200000.0,
+                    "currency": "USD",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "High weight on: large_amount=0.82, late_hour=0.71, cash_payment=0.65",
+                "report": "SUSPICIOUS: High-value cash transfer late on a Saturday night. Pattern matches known structuring behaviour.",
+                "risk_score": 92,
+                "priority": "High"
+            }
+        ],
+        "proof": 51393,
+        "previous_hash": "b9ea8e5672b32bb2c9369282a6435d753b137cdadea72aee730223cff69f1632"
+    },
+    {
+        "index": 8,
+        "timestamp": 1774377277.590593,
+        "cases": [
+            {
+                "case_id": "DEMO-001",
+                "transaction_details": {
+                    "sender_bank": 99,
+                    "sender_account": 99998888,
+                    "receiver_bank": 77,
+                    "receiver_account": 77770000,
+                    "amount": 1200000.0,
+                    "currency": "USD",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "High weight on: large_amount=0.82, late_hour=0.71, cash_payment=0.65",
+                "report": "SUSPICIOUS: High-value cash transfer late on a Saturday night. Pattern matches known structuring behaviour.",
+                "risk_score": 92,
+                "priority": "High"
+            }
+        ],
+        "proof": 14050,
+        "previous_hash": "045730d32fd65192d65e7185651520f034980f62ba4fa11fbf4fd091ecc57695"
+    },
+    {
+        "index": 9,
+        "timestamp": 1774377318.4103682,
+        "cases": [
+            {
+                "case_id": "DEMO-001",
+                "transaction_details": {
+                    "sender_bank": 99,
+                    "sender_account": 99998888,
+                    "receiver_bank": 77,
+                    "receiver_account": 77770000,
+                    "amount": 1200000.0,
+                    "currency": "USD",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "High weight on: large_amount=0.82, late_hour=0.71, cash_payment=0.65",
+                "report": "SUSPICIOUS: High-value cash transfer late on a Saturday night. Pattern matches known structuring behaviour.",
+                "risk_score": 92,
+                "priority": "High"
+            }
+        ],
+        "proof": 99042,
+        "previous_hash": "769cfd57c7a400ae07bea26c0d143dafcee4eb908e954dfda5a7835e1d51ec71"
+    },
+    {
+        "index": 10,
+        "timestamp": 1774377714.446166,
+        "cases": [
+            {
+                "case_id": "DEMO-001",
+                "transaction_details": {
+                    "sender_bank": 99,
+                    "sender_account": 99998888,
+                    "receiver_bank": 77,
+                    "receiver_account": 77770000,
+                    "amount": 1200000.0,
+                    "currency": "USD",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "High weight on: large_amount=0.82, late_hour=0.71, cash_payment=0.65",
+                "report": "SUSPICIOUS: High-value cash transfer late on a Saturday night. Pattern matches known structuring behaviour.",
+                "risk_score": 92,
+                "priority": "High"
+            }
+        ],
+        "proof": 14901,
+        "previous_hash": "db6cee6b65b713fdb28a139f5de6fdfdd0699e1c113d9fe2d2be4a86e86c9956"
+    },
+    {
+        "index": 11,
+        "timestamp": 1774377906.290307,
+        "cases": [
+            {
+                "case_id": "DEMO-001",
+                "transaction_details": {
+                    "sender_bank": 99,
+                    "sender_account": 99998888,
+                    "receiver_bank": 77,
+                    "receiver_account": 77770000,
+                    "amount": 1200000.0,
+                    "currency": "USD",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "High weight on: large_amount=0.82, late_hour=0.71, cash_payment=0.65",
+                "report": "SUSPICIOUS: High-value cash transfer late on a Saturday night. Pattern matches known structuring behaviour.",
+                "risk_score": 92,
+                "priority": "High"
+            }
+        ],
+        "proof": 43059,
+        "previous_hash": "8439f3de4369287bc05894cee50273075d3b61a91df4a98218803271d25f216b"
+    },
+    {
+        "index": 12,
+        "timestamp": 1774378085.2980678,
+        "cases": [
+            {
+                "case_id": "DEMO-001",
+                "transaction_details": {
+                    "sender_bank": 99,
+                    "sender_account": 99998888,
+                    "receiver_bank": 77,
+                    "receiver_account": 77770000,
+                    "amount": 1200000.0,
+                    "currency": "USD",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "High weight on: large_amount=0.82, late_hour=0.71, cash_payment=0.65",
+                "report": "SUSPICIOUS: High-value cash transfer late on a Saturday night. Pattern matches known structuring behaviour.",
+                "risk_score": 92,
+                "priority": "High"
+            }
+        ],
+        "proof": 199372,
+        "previous_hash": "99d52f562f7be5664bdc8d8e3a977e12a9ab22f08807e189c5af71662eab6429"
+    },
+    {
+        "index": 13,
+        "timestamp": 1774378352.1032307,
+        "cases": [
+            {
+                "case_id": "DEMO-001",
+                "transaction_details": {
+                    "sender_bank": 99,
+                    "sender_account": 99998888,
+                    "receiver_bank": 77,
+                    "receiver_account": 77770000,
+                    "amount": 1200000.0,
+                    "currency": "USD",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "High weight on: large_amount=0.82, late_hour=0.71, cash_payment=0.65",
+                "report": "SUSPICIOUS: High-value cash transfer late on a Saturday night. Pattern matches known structuring behaviour.",
+                "risk_score": 92,
+                "priority": "High"
+            }
+        ],
+        "proof": 88777,
+        "previous_hash": "1276a63cb1d8219a0f42d8d582bae41beef24cc3907652a55e335597cd269950"
+    },
+    {
+        "index": 14,
+        "timestamp": 1774378892.2215981,
+        "cases": [
+            {
+                "case_id": "DEMO-001",
+                "transaction_details": {
+                    "sender_bank": 99,
+                    "sender_account": 99998888,
+                    "receiver_bank": 77,
+                    "receiver_account": 77770000,
+                    "amount": 1200000.0,
+                    "currency": "USD",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "High weight on: large_amount=0.82, late_hour=0.71, cash_payment=0.65",
+                "report": "SUSPICIOUS: High-value cash transfer late on a Saturday night. Pattern matches known structuring behaviour.",
+                "risk_score": 92,
+                "priority": "High"
+            }
+        ],
+        "proof": 237644,
+        "previous_hash": "8c8bafbe7c17397b9116cea5aa764736514d8888098441cb18c31de903af3d22"
+    },
+    {
+        "index": 15,
+        "timestamp": 1774379248.7466333,
+        "cases": [
+            {
+                "case_id": "DEMO-001",
+                "transaction_details": {
+                    "sender_bank": 99,
+                    "sender_account": 99998888,
+                    "receiver_bank": 77,
+                    "receiver_account": 77770000,
+                    "amount": 1200000.0,
+                    "currency": "USD",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "High weight on: large_amount=0.82, late_hour=0.71, cash_payment=0.65",
+                "report": "SUSPICIOUS: High-value cash transfer late on a Saturday night. Pattern matches known structuring behaviour.",
+                "risk_score": 92,
+                "priority": "High"
+            }
+        ],
+        "proof": 42436,
+        "previous_hash": "0c7104f85f1ca104a79443d5c49ccd18f38f3ef47bb981c76836c217567f58bc"
+    },
+    {
+        "index": 16,
+        "timestamp": 1774379682.6595893,
+        "cases": [
+            {
+                "case_id": "DEMO-001",
+                "transaction_details": {
+                    "sender_bank": 99,
+                    "sender_account": 99998888,
+                    "receiver_bank": 77,
+                    "receiver_account": 77770000,
+                    "amount": 1200000.0,
+                    "currency": "USD",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "High weight on: large_amount=0.82, late_hour=0.71, cash_payment=0.65",
+                "report": "SUSPICIOUS: High-value cash transfer late on a Saturday night. Pattern matches known structuring behaviour.",
+                "risk_score": 92,
+                "priority": "High"
+            }
+        ],
+        "proof": 3413,
+        "previous_hash": "d6949bbeba3c5733030d85f38c9a4e43065c2fbef8f89fb26354033acf2b0fc8"
+    },
+    {
+        "index": 17,
+        "timestamp": 1774380609.2103724,
+        "cases": [
+            {
+                "case_id": "DEMO-001",
+                "transaction_details": {
+                    "sender_bank": 99,
+                    "sender_account": 99998888,
+                    "receiver_bank": 77,
+                    "receiver_account": 77770000,
+                    "amount": 1200000.0,
+                    "currency": "USD",
+                    "payment_format": "Cash",
+                    "date": "2022-09-03",
+                    "day": "Saturday",
+                    "time": "23:59:00"
+                },
+                "shap_values": "High weight on: large_amount=0.82, late_hour=0.71, cash_payment=0.65",
+                "report": "SUSPICIOUS: High-value cash transfer late on a Saturday night. Pattern matches known structuring behaviour.",
+                "risk_score": 92,
+                "priority": "High"
+            }
+        ],
+        "proof": 2861,
+        "previous_hash": "9c306ba9a5f78f392215df06d97eda1ce9900e025291e948928c9328d82fd1e6"
+    }
+]

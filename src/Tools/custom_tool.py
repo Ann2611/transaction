@@ -147,8 +147,9 @@ def case_manager_tool(transaction_data: dict, prediction_confidence: float, pred
     """
     global _cases, _case_counter
     
-    if prediction_result == 0:
-        return "No case created - transaction predicted as normal"
+    # We will log ALL cases regardless of prediction_result onto the blockchain
+    # to maintain an immutable audit trail of both normal and anomalous transactions.
+
     
     case_id = f"AML-{_case_counter}"
     _case_counter += 1
@@ -182,11 +183,11 @@ def case_manager_tool(transaction_data: dict, prediction_confidence: float, pred
     }
     
     _cases[case_id] = case
-    return {
+    return json.dumps({
         "case_id": case_id,
         "priority": priority,
-        "prediction_confidence": prediction_confidence
-    }
+        "risk_score": int(prediction_confidence)
+    })
 
 # Global variables for compliance analysis
 _sanctions_db = []

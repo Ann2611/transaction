@@ -1,0 +1,21 @@
+{
+    "dataset_statistics": {
+        "total_transactions_analyzed": 5078336,
+        "total_fraud_detected": 5177,
+        "fraud_percentage": "0.10%"
+    },
+    "top_receiving_currencies": {
+        "US Dollar": 1879341,
+        "Euro": 1172017,
+        "Swiss Franc": 237884,
+        "Yuan": 206551,
+        "Shekel": 194988
+    },
+    "top_payment_formats": {
+        "Cheque": 1864331,
+        "Credit Card": 1323324,
+        "ACH": 600793,
+        "Cash": 490891,
+        "Reinvestment": 481056
+    }
+}

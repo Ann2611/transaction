@@ -72,9 +72,20 @@ def Prediction_task(agent, from_bank: int, account: str, to_bank: int, account_d
 def Reporting_task(agent, from_bank: int, account: str, to_bank: int, account_dest: str, 
                  amount_received: float, receiving_currency: str, amount_paid: float, 
                  payment_currency: str, payment_format: str, date: str, day: str, time: str) -> Task:
+    
+    import json
+    import os
+    eda_stats = "No global statistics available."
+    if os.path.exists("src/eda_summary.json"):
+        with open("src/eda_summary.json", "r") as f:
+            eda_stats = json.dumps(json.load(f), indent=2).replace("{", "{{").replace("}", "}}")
+
     return Task(
         description=f"""
         Use these transaction details to generate a detailed forensic AML report.
+
+        Global Dataset Context (Use these true historical statistics to enrich your analysis):
+        {eda_stats}
 
         Transaction details:
         - Sender bank code: {from_bank}
@@ -99,12 +110,14 @@ def Reporting_task(agent, from_bank: int, account: str, to_bank: int, account_de
     )
 
 def Case_creation_task(agent, transaction_data: dict) -> Task:
+    # Format transaction_data without curly braces to avoid CrewAI KeyError on .format() 
+    tx_str = ", ".join(f"{k}: {v}" for k, v in transaction_data.items())
     return Task(
         description=f"""
         Create a new AML investigation case based on transaction data. 
         Assign a case ID, set status to 'new', and determine priority.
 
-        Transaction Data: {transaction_data}
+        Transaction Data: {tx_str}
 
         NOTE: Do not create a formal case if the transaction is predicted as normal, 
         but still provide the JSON output with a 'Low' priority.
